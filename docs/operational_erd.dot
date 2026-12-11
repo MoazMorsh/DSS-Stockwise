@@ -1,0 +1,25 @@
+digraph ERD {
+  graph [rankdir=LR,bgcolor="#F6F8FC",pad=".28",nodesep=".24",ranksep=".52"];
+  node [shape=box,style="rounded,filled",fillcolor="#FFFFFF",color="#6558F5",fontname="DejaVu Sans",fontcolor="#101B3B",margin=".14,.10"];
+  edge [color="#6558F5",arrowhead=crow,arrowsize=".75"];
+  Categories [label="Categories\nPK id"];
+  Products [label="Products\nPK id • UQ sku\nFK category_id • supplier_id"];
+  Suppliers [label="Suppliers\nPK id"];
+  Stores [label="Stores\nPK id"];
+  Inventory [label="Inventory\nPK / FK store_id + product_id"];
+  Sales [label="Sales\nPK id\nFK store_id"];
+  SaleItems [label="SaleItems\nPK / FK sale_id + product_id"];
+  PurchaseOrders [label="PurchaseOrders\nPK id\nFK store_id • supplier_id"];
+  PurchaseOrderItems [label="PurchaseOrderItems\nPK / FK order_id + product_id"];
+  Categories -> Products;
+  Suppliers -> Products;
+  Suppliers -> PurchaseOrders;
+  Stores -> Inventory;
+  Stores -> Sales;
+  Stores -> PurchaseOrders;
+  Products -> Inventory;
+  Products -> SaleItems;
+  Products -> PurchaseOrderItems;
+  Sales -> SaleItems;
+  PurchaseOrders -> PurchaseOrderItems;
+}

@@ -1,0 +1,14 @@
+digraph Star {
+  graph [rankdir=LR,bgcolor="#F6F8FC",pad=".3",nodesep=".35",ranksep=".95"];
+  node [shape=box,style="rounded,filled",fillcolor="#EEF0FF",color="#6558F5",fontname="DejaVu Sans",fontcolor="#101B3B",margin=".18,.12"];
+  edge [color="#727bc0",arrowhead=crow,arrowsize=".65"];
+  D [label="DimDate\nPK date_key"];
+  P [label="DimProduct\nPK product_key"];
+  S [label="DimStore\nPK store_key"];
+  U [label="DimSupplier\nPK supplier_key"];
+  node [fillcolor="#DAFBF4",color="#16BBA5"];
+  F [label="FactSales\nSale receipt × product\nUnits • revenue"];
+  I [label="FactInventorySnapshot\nDate × store × product\nOn hand • unit cost"];
+  R [label="FactReorderDecision\nDate × store × product\nDemand • cover • thresholds • status"];
+  {D P S U} -> {F I R};
+}
